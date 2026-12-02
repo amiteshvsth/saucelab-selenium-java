@@ -88,4 +88,8 @@ public final class ConfigReader {
     public static String checkoutPostalCode() {
         return get("checkout.postal.code");
     }
+
+    public static String invoiceOutputDir() {
+        return get("invoice.output.dir");
+    }
 }

@@ -16,6 +16,7 @@
         <selenium.version>4.27.0</selenium.version>
         <testng.version>7.10.2</testng.version>
         <log4j.version>2.24.1</log4j.version>
+        <pdfbox.version>3.0.3</pdfbox.version>
         <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
     </properties>
 
@@ -29,6 +30,11 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>

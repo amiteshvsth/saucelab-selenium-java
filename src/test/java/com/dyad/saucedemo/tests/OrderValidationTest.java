@@ -9,7 +9,11 @@ import com.dyad.saucedemo.pages.CheckoutCompletePage;
 import com.dyad.saucedemo.pages.CheckoutOverviewPage;
 import com.dyad.saucedemo.pages.InventoryPage;
 import com.dyad.saucedemo.pages.LoginPage;
+import com.dyad.saucedemo.utils.InvoicePdfGenerator;
+import com.dyad.saucedemo.utils.InvoicePdfReader;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -56,5 +60,20 @@ public class OrderValidationTest extends BaseTest {
         Assert.assertEquals(completePage.getConfirmationHeader(), ORDER_CONFIRMATION_HEADER,
                 "Order completion confirmation was not displayed");
         log.info("Order confirmed: {}", completePage.getConfirmationText());
+
+        assertInvoicePdf(orderSummary);
+    }
+
+    private void assertInvoicePdf(OrderSummary orderSummary) {
+        Path invoice = InvoicePdfGenerator.generate(orderSummary, Path.of(ConfigReader.invoiceOutputDir()));
+        Assert.assertTrue(Files.exists(invoice), "Invoice PDF was not created: " + invoice);
+
+        String pdfText = InvoicePdfReader.readText(invoice);
+        for (Product product : orderSummary.products()) {
+            Assert.assertTrue(pdfText.contains(product.name()),
+                    "Invoice PDF should contain product '" + product.name() + "' but contained:\n" + pdfText);
+        }
+        Assert.assertEquals(InvoicePdfReader.readBillAmount(pdfText), orderSummary.total(),
+                "Invoice PDF bill amount should match the total billed at checkout");
     }
 }
