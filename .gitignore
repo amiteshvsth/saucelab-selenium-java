@@ -1,0 +1,9 @@
+target/
+test-output/
+reports/
+downloads/
+logs/
+.idea/
+.vscode/
+*.iml
+*.class
