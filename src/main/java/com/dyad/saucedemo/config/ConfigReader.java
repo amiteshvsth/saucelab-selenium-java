@@ -76,4 +76,16 @@ public final class ConfigReader {
     public static String userPassword() {
         return get("app.password");
     }
+
+    public static String checkoutFirstName() {
+        return get("checkout.first.name");
+    }
+
+    public static String checkoutLastName() {
+        return get("checkout.last.name");
+    }
+
+    public static String checkoutPostalCode() {
+        return get("checkout.postal.code");
+    }
 }

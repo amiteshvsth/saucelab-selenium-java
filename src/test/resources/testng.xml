@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="SauceDemo Order Validation Suite">
-    <test name="Login and Cart">
+    <test name="Login">
         <classes>
             <class name="com.dyad.saucedemo.tests.SmokeTest"/>
             <class name="com.dyad.saucedemo.tests.LoginTest"/>
-            <class name="com.dyad.saucedemo.tests.CartTest"/>
+        </classes>
+    </test>
+    <test name="Order Validation">
+        <classes>
+            <class name="com.dyad.saucedemo.tests.OrderValidationTest"/>
         </classes>
     </test>
 </suite>

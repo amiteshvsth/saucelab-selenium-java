@@ -13,6 +13,7 @@ public class CartPage extends BasePage {
     private static final By CART_ITEM = By.className("cart_item");
     private static final By ITEM_NAME = By.className("inventory_item_name");
     private static final By ITEM_PRICE = By.className("inventory_item_price");
+    private static final By CHECKOUT_BUTTON = By.id("checkout");
 
     public CartPage(WebDriver driver) {
         super(driver);
@@ -41,5 +42,11 @@ public class CartPage extends BasePage {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         log.info("Cart total: ${}", total);
         return total;
+    }
+
+    public CheckoutInformationPage proceedToCheckout() {
+        log.info("Proceeding to checkout");
+        click(CHECKOUT_BUTTON);
+        return new CheckoutInformationPage(driver).waitUntilLoaded();
     }
 }
