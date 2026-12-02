@@ -70,10 +70,10 @@ public final class ConfigReader {
     }
 
     public static String userName() {
-        return get("user.name");
+        return get("app.username");
     }
 
     public static String userPassword() {
-        return get("user.password");
+        return get("app.password");
     }
 }
